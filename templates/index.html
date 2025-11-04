@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EventAI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>🌟 EventAI</h1>
+    <button onclick="location.href='/login'">Get Started</button>
+  </header>
+
+  <section class="hero">
+    <h2>AI-Powered Event Management Made <span>Simple</span></h2>
+    <p>Streamline your event planning with intelligent attendance and budget predictions.</p>
+    <div class="buttons">
+      <button onclick="location.href='/login'">Start Planning with AI</button>
+      <button onclick="location.href='/signup'">Learn More</button>
+    </div>
+  </section>
+
+  <section class="features">
+    <h2>Intelligent Event Planning</h2>
+    <div class="cards">
+      <div class="card"><h3>Smart Attendance Prediction</h3><p>AI predicts attendance with high accuracy.</p></div>
+      <div class="card"><h3>Automated Budget Estimation</h3><p>AI-generated cost predictions based on your event.</p></div>
+      <div class="card"><h3>AI Planning Assistant</h3><p>Step-by-step event guidance.</p></div>
+      <div class="card"><h3>AI-Assisted Registration</h3><p>Intelligent attendee form suggestions.</p></div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>Ready to Transform Your Event Planning?</h2>
+    <p>Join thousands of event planners using AI for better events.</p>
+    <button onclick="location.href='/signup'">Start Free Today</button>
+  </section>
+</body>
+</html>

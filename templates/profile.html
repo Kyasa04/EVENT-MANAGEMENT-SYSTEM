@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Profile</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(90deg, #ffca28, #ff4081, #f44336);
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      background: rgba(255, 255, 255, 0.15);
+      color: white;
+    }
+
+    .profile-card {
+      background: white;
+      max-width: 700px;
+      margin: 50px auto;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+      text-align: center;
+    }
+
+    .profile-card h2 {
+      color: #f44336;
+      margin-bottom: 10px;
+    }
+
+    .profile-card p {
+      margin: 5px 0;
+      font-size: 15px;
+    }
+
+    .menu {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 25px;
+    }
+
+    .menu a {
+      background: linear-gradient(90deg, #ffe082, #ff8a65, #f06292);
+      color: white;
+      padding: 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .menu a:hover {
+      background: linear-gradient(90deg, #ffca28, #ff4081, #f44336);
+      transform: scale(1.03);
+    }
+
+    .event-history {
+      margin-top: 40px;
+      text-align: left;
+      display: none; /* Hidden initially */
+    }
+
+    .event-card {
+      background: linear-gradient(90deg, #ffe082, #ff8a65, #f06292);
+      color: white;
+      padding: 15px;
+      border-radius: 12px;
+      margin-bottom: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .event-card h3 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    .event-card p {
+      margin: 5px 0;
+      font-size: 14px;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: #f44336;
+      color: white;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #ff1744;
+    }
+
+    .message {
+      margin-top: 20px;
+      color: green;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h2>🌟 EventAI</h2>
+    <a href="/logout" class="btn">Logout</a>
+  </header>
+
+  <div class="profile-card">
+    <h2>{{ user_name }}</h2>
+    <p><strong>Email:</strong> {{ session['user']['email'] }}</p>
+
+    <div class="menu">
+      <a href="/edit_profile">✏️ Edit Profile</a>
+      <a href="#" id="historyBtn">📜 View History</a>
+      <a href="/predict">🎉 Plan New Event</a>
+      <a href="/chatbot">🤖 Chatbot</a>
+      <a href="/feedback">💬 Feedback</a>
+      <a href="/contact">📞 Contact Us</a>
+      <a href="/logout">🚪 Logout</a>
+    </div>
+
+    <div class="event-history" id="history">
+      <h3>Your Event History</h3>
+      {% if events %}
+        {% for e in events %}
+          <div class="event-card">
+            <h3>{{ e['event_type'] }}</h3>
+            <p><strong>Guests:</strong> {{ e['guests'] }}</p>
+            <p><strong>Location:</strong> {{ e['location'] }}</p>
+            <p><strong>Budget:</strong> ₹{{ e['budget'] }}</p>
+            <p><strong>Predicted Cost:</strong> ₹{{ e['predicted_cost'] }}</p>
+            <p><strong>Expected Attendance:</strong> {{ e['predicted_attendance'] }}</p>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p>You haven’t planned any events yet.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <script>
+    const historyBtn = document.getElementById("historyBtn");
+    const historySection = document.getElementById("history");
+
+    historyBtn.addEventListener("click", function(event) {
+      event.preventDefault();
+      if (historySection.style.display === "none" || historySection.style.display === "") {
+        historySection.style.display = "block";
+        historyBtn.textContent = "🔽 Hide History";
+      } else {
+        historySection.style.display = "none";
+        historyBtn.textContent = "📜 View History";
+      }
+    });
+  </script>
+</body>
+</html>

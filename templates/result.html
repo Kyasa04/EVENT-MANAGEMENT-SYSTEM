@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Event Results</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: #fff8f3;
+      color: #333;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      background: linear-gradient(90deg, #ffca28, #ff4081, #f44336);
+      color: white;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .navbar h2 {
+      font-size: 28px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .logout-btn {
+      background: white;
+      color: #f44336;
+      padding: 10px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .logout-btn:hover {
+      background: #ffe0e0;
+      transform: scale(1.05);
+    }
+
+    /* MAIN RESULT SECTION */
+    .result-container {
+      width: 90%;
+      margin: 50px auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .result-container h2 {
+      background: linear-gradient(90deg, #ffca28, #ff4081, #f44336);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: 26px;
+      margin-bottom: 40px;
+      font-weight: 700;
+    }
+
+    /* SIDE BY SIDE BOXES */
+    .result-boxes {
+      display: flex;
+      justify-content: space-between;
+      gap: 40px;
+      width: 100%;
+      max-width: 1000px;
+    }
+
+    .result-box {
+      flex: 1;
+      background: white;
+      padding: 25px 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      border-top: 5px solid #ff4081;
+    }
+
+    .result-box h3 {
+      color: #f44336;
+      border-bottom: 2px solid #ffe0b2;
+      padding-bottom: 10px;
+      margin-bottom: 15px;
+    }
+
+    .ai-plan p, .ai-extra ul {
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .ai-extra ul {
+      list-style-type: none;
+      padding-left: 0;
+    }
+
+    .ai-extra li::before {
+      content: "🌟 ";
+      color: #ff4081;
+    }
+
+    hr {
+      border: none;
+      height: 1px;
+      background: #ffebee;
+      margin: 15px 0;
+    }
+
+    /* BACK BUTTON */
+    .back-btn {
+      display: block;
+      text-align: center;
+      margin: 40px auto 0;
+      width: fit-content;
+      background: linear-gradient(90deg, #ffca28, #ff4081, #f44336);
+      color: white;
+      padding: 12px 25px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .back-btn:hover {
+      opacity: 0.9;
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 900px) {
+      .result-boxes {
+        flex-direction: column;
+        gap: 25px;
+      }
+    }
+  </style>
+</head>
+<body class="result-page">
+
+  <!-- Top Navigation -->
+  <div class="navbar">
+    <h2>Event Results for {{ user }} 🎉</h2>
+    <a href="/logout" class="logout-btn">Logout</a>
+  </div>
+
+  <!-- Main Result Section -->
+  <div class="result-container">
+    <h2>✨ Your Event Prediction Summary</h2>
+
+    <div class="result-boxes">
+      <!-- LEFT SIDE -->
+      <div class="result-box">
+        <h3>📊 Event Overview</h3>
+        <p><b>Event Type:</b> {{ event_type }}</p>
+        <p><b>Predicted Cost:</b> ₹{{ predicted_cost }}</p>
+        <p><b>Expected Attendance:</b> {{ predicted_attendance }}</p>
+      </div>
+
+      <!-- RIGHT SIDE -->
+      <div class="result-box">
+        <h3>🧠 AI Suggestions & Tips</h3>
+        <div class="ai-plan">
+          <p>{{ plan | safe }}</p>
+        </div>
+
+        <hr>
+
+        <div class="ai-extra">
+          <ul>
+            <li>Use <b>Instagram reels</b> and <b>local ads</b> for more reach.</li>
+            <li>Collaborate with <b>vendors</b> early to reduce last-minute costs.</li>
+            <li>Plan a <b>post-event follow-up</b> for better engagement.</li>
+            <li>Keep <b>10%</b> budget for emergency or surprise costs.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <a href="/predict" class="back-btn">🔁 Predict Another Event</a>
+    <a href="/feedback" class="back-btn">💬 Give Feedback</a>
+
+  </div>
+
+</body>
+</html>

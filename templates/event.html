@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Event Form - EventAI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Welcome, {{ user }}</h1>
+    <a href="/logout">Logout</a>
+  </header>
+  
+  <form method="POST" class="event-form">
+    <h2>Enter Event Details</h2>
+    <input type="text" name="etype" placeholder="Event Type (e.g., Wedding)" required>
+    <input type="text" name="loc" placeholder="Location" required>
+    <input type="number" name="guests" placeholder="Invited Guests" required>
+    <input type="number" name="budget" placeholder="Budget (₹)" required>
+    <button type="submit">Predict with AI</button>
+  </form>
+
+  {% if result %}
+  <div class="result">
+    <h3>Predicted Results</h3>
+    <p>💰 Estimated Cost: ₹{{ result.cost }}</p>
+    <p>👥 Expected Attendance: {{ result.attendance }}</p>
+  </div>
+  {% endif %}
+</body>
+</html>

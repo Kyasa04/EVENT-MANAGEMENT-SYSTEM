@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>EventAI Chatbot</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffca28, #ff4081, #f44336);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .chat-box {
+      background: rgba(255,255,255,0.1);
+      padding: 30px;
+      border-radius: 15px;
+      width: 400px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 15px;
+    }
+
+    input {
+      width: 80%;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      margin-bottom: 15px;
+    }
+
+    button {
+      background: white;
+      color: #f44336;
+      border: none;
+      padding: 10px 25px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ffe0e0;
+      transform: scale(1.05);
+    }
+
+    .reply {
+      background: rgba(255,255,255,0.2);
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    a {
+      margin-top: 15px;
+      color: white;
+      text-decoration: underline;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="chat-box">
+    <h2>💬 EventAI Chatbot</h2>
+    <form method="POST">
+      <input type="text" name="message" placeholder="Ask me anything..." required>
+      <br>
+      <button type="submit">Send</button>
+    </form>
+
+    {% if reply %}
+      <div class="reply">{{ reply }}</div>
+    {% endif %}
+
+    <a href="/predict">⬅ Back</a>
+  </div>
+
+</body>
+</html>
